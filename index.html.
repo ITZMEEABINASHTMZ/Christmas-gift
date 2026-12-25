@@ -1,1 +1,145 @@
-# Christmas-gift
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 🎄</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:white;color:#173b2b;overflow-x:hidden}
+.screen{min-height:100vh;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:25px;position:relative;overflow:hidden}
+.screen.active{display:flex}
+h1{font-size:clamp(2rem,8vw,4rem)}
+p{line-height:1.8}
+button{border:0;border-radius:30px;padding:13px 25px;margin:12px;background:#17633e;color:white;font-size:16px;cursor:pointer}
+#intro{background:white}
+#christmas{background:linear-gradient(#102c3c,#174c40);color:white}
+.scene{font-size:clamp(3rem,12vw,7rem)}
+.tree{font-size:clamp(5rem,20vw,9rem);animation:twinkle 2s infinite alternate}
+.roof{font-size:clamp(3rem,12vw,6rem);margin-bottom:-35px}
+.santa{font-size:clamp(2.5rem,9vw,4rem);animation:float 2s infinite ease-in-out}
+@keyframes twinkle{from{filter:brightness(.8)}to{filter:brightness(1.5)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+#letter{background:linear-gradient(135deg,#102c3c,#174c40);color:white}
+.glass{width:min(90%,720px);padding:clamp(25px,6vw,55px);border:1px solid #ffffff80;border-radius:25px;background:#ffffff18;backdrop-filter:blur(12px);box-shadow:0 8px 40px #0003;animation:appear 1.5s ease both}
+.glass p{font-size:clamp(1rem,3vw,1.25rem)}
+.final-line{margin-top:28px;font-size:clamp(1.1rem,4vw,1.7rem);color:#ffe7a3;cursor:pointer;text-decoration:underline}
+.snow{position:fixed;top:-20px;color:white;pointer-events:none;z-index:5;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.music{position:fixed;z-index:10;right:12px;top:12px;margin:0;padding:10px 15px;background:white;color:#174c40}
+#scare{display:none;position:fixed;inset:0;z-index:100;background:#720000;color:white;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+#scare.show{display:flex;animation:flash .12s infinite alternate}
+#scare .face{font-size:clamp(9rem,40vw,18rem);animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.1)}to{transform:scale(1)}}
+@keyframes flash{from{background:#650000}to{background:#160000}}
+</style>
+</head>
+<body>
+
+<audio id="song" loop>
+<source src="jingle-bells.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" onclick="toggleMusic()">♫ Play music</button>
+
+<section id="intro" class="screen active">
+<h1>Imagine this is December 24</h1>
+<p>The night before Christmas.</p>
+<h2>Gift me. 🎁</h2>
+<button onclick="startChristmas()">Continue 🎄</button>
+</section>
+
+<section id="christmas" class="screen">
+<div class="scene">🌙 ✨ ⭐</div>
+<div class="tree">🎄</div>
+<div class="roof">🏠</div>
+<div class="santa">🎅 🦌</div>
+<p>Christmas magic is in the air...</p>
+<button onclick="showWishes()">Open your Christmas wish ✨</button>
+</section>
+
+<section id="letter" class="screen">
+<div class="glass">
+<h1>Merry Christmas! 🎄</h1>
+<p>
+May this Christmas bring you happiness, peace and endless
+reasons to smile. I hope you find the courage to chase your
+dreams, the luck to make them come true, and the strength
+to overcome every difficult moment.
+
+May all the wishes you carry in your heart find their way
+to reality. You deserve beautiful things, wonderful memories
+and a year filled with opportunities.
+
+Merry Christmas and best wishes! ❤️
+</p>
+<div class="final-line" onclick="jumpscare()">
+Next time merry your crush instead of merry Christmas 🎄🎁
+</div>
+</div>
+</section>
+
+<div id="scare">
+<div class="face">💀</div>
+<h1>YOU GOT CHRISTMAS'D!</h1>
+<p>Should've wished your crush instead 😭</p>
+<button onclick="closeScare()">Escape</button>
+</div>
+
+<script>
+const song=document.getElementById("song");
+const musicButton=document.querySelector(".music");
+
+function changeScreen(id){
+document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function startChristmas(){
+changeScreen("christmas");
+song.play().then(()=>{
+musicButton.textContent="♫ Pause music";
+}).catch(()=>{
+musicButton.textContent="♫ Play music";
+});
+}
+
+function showWishes(){
+changeScreen("letter");
+}
+
+function toggleMusic(){
+if(song.paused){
+song.play().then(()=>{
+musicButton.textContent="♫ Pause music";
+});
+}else{
+song.pause();
+musicButton.textContent="♫ Play music";
+}
+}
+
+function jumpscare(){
+document.getElementById("scare").classList.add("show");
+}
+
+function closeScare(){
+document.getElementById("scare").classList.remove("show");
+}
+
+function makeSnow(){
+const flake=document.createElement("div");
+flake.className="snow";
+flake.textContent="❄";
+flake.style.left=Math.random()*100+"vw";
+flake.style.fontSize=(10+Math.random()*18)+"px";
+flake.style.animationDuration=(4+Math.random()*6)+"s";
+document.body.appendChild(flake);
+setTimeout(()=>flake.remove(),10000);
+}
+
+setInterval(makeSnow,250);
+</script>
+</body>
+</html>
